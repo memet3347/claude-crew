@@ -1,0 +1,9 @@
+{
+  "name": "team-lead",
+  "version": "1.0.0",
+  "description": "Team-lead orchestration mode: Claude plans, splits work, dispatches parallel subagents with cost-aware model routing, and verifies with fresh reviewer agents.",
+  "author": { "name": "memet3347" },
+  "repository": "https://github.com/memet3347/claude-crew",
+  "license": "MIT",
+  "keywords": ["subagents", "orchestration", "team", "ekip-modu"]
+}

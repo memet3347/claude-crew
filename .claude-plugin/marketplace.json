@@ -1,0 +1,28 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "claude-crew",
+  "description": "Practical Claude Code plugins: a team-lead orchestration mode, an Antigravity CLI bridge, and a Turkey-focused business opportunity research workflow.",
+  "owner": {
+    "name": "memet3347"
+  },
+  "plugins": [
+    {
+      "name": "team-lead",
+      "description": "Team-lead orchestration mode: Claude plans, splits work, dispatches parallel subagents with cost-aware model routing, and verifies with fresh reviewer agents.",
+      "source": "./plugins/team-lead",
+      "category": "productivity"
+    },
+    {
+      "name": "antigravity-cli",
+      "description": "Send prompts to Antigravity agents (Gemini, GPT-OSS, Claude) through the agy CLI: second opinions from another vendor and image generation.",
+      "source": "./plugins/antigravity-cli",
+      "category": "productivity"
+    },
+    {
+      "name": "tr-business-research",
+      "description": "Multi-agent workflow that finds, researches, red-teams and scores business opportunities in Turkey, then writes a ranked report (Turkish output).",
+      "source": "./plugins/tr-business-research",
+      "category": "research"
+    }
+  ]
+}

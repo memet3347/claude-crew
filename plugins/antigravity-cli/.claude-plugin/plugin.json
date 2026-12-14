@@ -1,0 +1,9 @@
+{
+  "name": "antigravity-cli",
+  "version": "1.0.0",
+  "description": "Send prompts to Antigravity agents (Gemini, GPT-OSS, Claude) through the agy CLI: second opinions from another vendor and image generation.",
+  "author": { "name": "memet3347" },
+  "repository": "https://github.com/memet3347/claude-crew",
+  "license": "MIT",
+  "keywords": ["antigravity", "gemini", "agy", "image-generation"]
+}

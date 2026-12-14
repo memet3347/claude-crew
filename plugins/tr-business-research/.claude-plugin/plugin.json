@@ -1,0 +1,9 @@
+{
+  "name": "tr-business-research",
+  "version": "1.0.0",
+  "description": "Multi-agent workflow that finds, researches, red-teams and scores business opportunities in Turkey, then writes a ranked report (Turkish output).",
+  "author": { "name": "memet3347" },
+  "repository": "https://github.com/memet3347/claude-crew",
+  "license": "MIT",
+  "keywords": ["research", "workflow", "turkey", "business", "startup"]
+}

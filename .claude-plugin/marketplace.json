@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "claude-crew",
-  "description": "Practical Claude Code plugins: a team-lead orchestration mode, an Antigravity CLI bridge, and a Turkey-focused business opportunity research workflow.",
+  "description": "Everything in one Claude Code setup: a team-lead orchestration mode, an Antigravity CLI bridge, a Turkey business research workflow, plus curated third-party plugins (SEO, frontend design, reverse engineering, video watching, web search MCP).",
   "owner": {
     "name": "memet3347"
   },
@@ -23,6 +23,52 @@
       "description": "Multi-agent workflow that finds, researches, red-teams and scores business opportunities in Turkey, then writes a ranked report (Turkish output).",
       "source": "./plugins/tr-business-research",
       "category": "research"
+    },
+    {
+      "name": "sharp-search",
+      "description": "sharp-search MCP server: web search and reading pages that block plain fetchers. Runs in a locked-down Docker container pinned by digest. Needs Docker.",
+      "source": "./plugins/sharp-search",
+      "category": "productivity"
+    },
+    {
+      "name": "seo",
+      "description": "Third-party (AgriciDaniel, MIT): full SEO toolkit, 30 sub-skills and sub-agents for audits, schema, Core Web Vitals, GEO and more.",
+      "source": {
+        "source": "github",
+        "repo": "AgriciDaniel/claude-seo"
+      },
+      "homepage": "https://github.com/AgriciDaniel/claude-seo",
+      "category": "marketing"
+    },
+    {
+      "name": "impeccable",
+      "description": "Third-party (pbakaus, Apache-2.0): frontend design skill for building, critiquing and polishing UI.",
+      "source": {
+        "source": "github",
+        "repo": "pbakaus/impeccable"
+      },
+      "homepage": "https://github.com/pbakaus/impeccable",
+      "category": "development"
+    },
+    {
+      "name": "rea",
+      "description": "Third-party (morluto, MIT): reverse engineer native, managed, Electron and browser targets with agents.",
+      "source": {
+        "source": "github",
+        "repo": "morluto/rea"
+      },
+      "homepage": "https://github.com/morluto/rea",
+      "category": "security"
+    },
+    {
+      "name": "watch-skill",
+      "description": "Third-party (oxbshw, MIT): let Claude watch, index and answer questions about videos.",
+      "source": {
+        "source": "github",
+        "repo": "oxbshw/watch-skill"
+      },
+      "homepage": "https://github.com/oxbshw/watch-skill",
+      "category": "productivity"
     }
   ]
 }

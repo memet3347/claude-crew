@@ -1,23 +1,47 @@
 # claude-crew
 
-A small, practical plugin marketplace for [Claude Code](https://claude.com/claude-code).
-
-| Plugin | What it gives you |
-|---|---|
-| **team-lead** | A skill that turns Claude into a team lead: it gathers context with explorer agents, plans, splits the work by file ownership, runs implementers in parallel, and checks the result with *fresh* reviewer agents. Each piece goes to the cheapest model that can do it well (haiku / sonnet / opus). |
-| **antigravity-cli** | A skill for the Antigravity CLI (`agy`): ask Gemini or GPT-OSS models for a second opinion, or generate images, without leaving Claude Code. |
-| **tr-business-research** | A multi-agent workflow that finds business ideas in Turkey, researches the finalists, tries to disprove them, scores them, and writes a ranked Markdown report. Output is in Turkish. |
+A complete Claude Code setup in one plugin marketplace: my own skills and workflows, plus the third-party plugins I use every day.
 
 ## Install
 
 ```
 /plugin marketplace add memet3347/claude-crew
+```
+
+Then install what you want, for example `/plugin install team-lead@claude-crew`. To update later: `/plugin marketplace update claude-crew`.
+
+### Own plugins (in this repo)
+
+| Plugin | What it gives you |
+|---|---|
+| **team-lead** | Turns Claude into a team lead: it gathers context with explorer agents, plans, splits the work by file ownership, runs implementers in parallel, and checks the result with *fresh* reviewer agents. Each piece goes to the cheapest model that can do it well (haiku / sonnet / opus). |
+| **antigravity-cli** | A skill for the Antigravity CLI (`agy`): ask Gemini or GPT-OSS models for a second opinion, or generate images, without leaving Claude Code. |
+| **tr-business-research** | A multi-agent workflow that finds business ideas in Turkey, researches the finalists, tries to disprove them, scores them, and writes a ranked Markdown report (in Turkish). |
+| **sharp-search** | Adds the sharp-search MCP server (web `search` + `fetch` for pages that block plain fetchers). Runs in a read-only, capability-dropped Docker container pinned by digest. Needs Docker running. |
+
+### Third-party plugins (installed from their authors' repos)
+
+These entries point at the original GitHub repos, so you always get the author's latest version and license.
+
+| Plugin | Author | License | What it does |
+|---|---|---|---|
+| **seo** | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | MIT | Full SEO toolkit: audits, schema, Core Web Vitals, GEO, local, e-commerce, 30 sub-skills |
+| **impeccable** | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 | Frontend design: build, critique and polish UI |
+| **rea** | [morluto/rea](https://github.com/morluto/rea) | MIT | Reverse engineering of binaries, Electron apps, packages, firmware |
+| **watch-skill** | [oxbshw/watch-skill](https://github.com/oxbshw/watch-skill) | MIT | Lets Claude watch, index and answer questions about videos |
+
+Install everything at once:
+
+```
 /plugin install team-lead@claude-crew
 /plugin install antigravity-cli@claude-crew
 /plugin install tr-business-research@claude-crew
+/plugin install sharp-search@claude-crew
+/plugin install seo@claude-crew
+/plugin install impeccable@claude-crew
+/plugin install rea@claude-crew
+/plugin install watch-skill@claude-crew
 ```
-
-Install only the ones you need. To update later: `/plugin marketplace update claude-crew`.
 
 ## Usage
 
@@ -48,28 +72,51 @@ Ask Claude to run the `is-firsati-arastirma` workflow. All arguments are optiona
 
 Stages: discovery (one hunter per category) → deep research per finalist → an independent skeptic tries to disprove each claim → weighted scoring → report. It runs many web-searching agents, so expect a high token cost.
 
-## Recommended third-party skills
+### sharp-search
+Start Docker first. Good for pages that refuse simple HTTP fetchers; it cannot handle pages drawn entirely by JavaScript, logins, CAPTCHAs or PDFs. Searches go to public search engines, so do not put secrets in queries. Do not use it for bulk scraping. To update, review the new image and change the digest in `plugins/sharp-search/.mcp.json`.
 
-These are not part of this repo. Install them from their authors:
+## Recommended settings
 
-- [claude-seo](https://github.com/AgriciDaniel/claude-seo): full SEO audit toolkit (MIT)
-- [impeccable](https://github.com/pbakaus/impeccable): frontend design and UI polish skill (Apache 2.0)
-- [watch-skill](https://github.com/oxbshw/watch-skill): lets Claude watch and index videos
+What I run with, in `~/.claude/settings.json`:
+
+```json
+{
+  "model": "opus",
+  "effortLevel": "medium",
+  "env": {
+    "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"
+  }
+}
+```
+
+`CLAUDE_CODE_SUBAGENT_MODEL=sonnet` keeps subagents cheap by default; the team-lead skill picks `haiku` or `opus` per task when it is worth it.
+
+For **rea**, install Ghidra and a JDK and set `GHIDRA_INSTALL_DIR` and `JAVA_HOME` in the same `env` block.
+
+## Other tools in my setup
+
+These are not Claude Code plugins, so they are not in the marketplace:
+
+- [Pixel Agents](https://marketplace.visualstudio.com/items?itemName=pablodelucca.pixel-agents) (VS Code): shows running Claude agents as pixel-art characters.
+- [find-skills](https://github.com/vercel-labs/skills): finds and installs skills from the open skills ecosystem (`npx skills`).
+- Anthropic's built-in skills (docx, xlsx, pptx, pdf, skill-creator…) come with Claude and need no install.
 
 ## Contributing
 
-Issues and pull requests are welcome. Each plugin lives in `plugins/<name>/` with a `.claude-plugin/plugin.json` manifest; skills go in `skills/<skill>/SKILL.md`, workflows in `workflows/`.
+Issues and pull requests are welcome. Each own plugin lives in `plugins/<name>/` with a `.claude-plugin/plugin.json` manifest; skills go in `skills/<skill>/SKILL.md`, workflows in `workflows/`, MCP servers in `.mcp.json`.
 
 ---
 
 ## Türkçe
 
-Claude Code için pratik bir eklenti kütüphanesi. Kurulum yukarıdaki komutlarla yapılır.
+Kullandığım bütün Claude Code düzeni tek bir marketplace'te. Kurulum yukarıdaki komutlarla yapılır.
 
 - **team-lead (ekip modu):** Claude'u bir ekip liderine çevirir. İşi parçalara böler, paralel ajanlara dağıtır ve sonucu yeni ajanlara kontrol ettirir. "ekip modu" demen yeterli.
 - **antigravity-cli:** `agy` üzerinden Gemini ve GPT-OSS modellerine soru sorar, görsel üretir.
 - **tr-business-research:** Türkiye odaklı iş fırsatı araştırması yapar ve sonunda puanlı bir rapor yazar.
+- **sharp-search:** Bot korumalı sayfaları okuyan arama MCP'si (Docker gerekir).
+- **seo, impeccable, rea, watch-skill:** Başka geliştiricilerin plugin'leri. Kendi repolarından kurulurlar.
 
 ## License
 
-MIT
+MIT for the plugins in this repo. Third-party plugins keep their own licenses.

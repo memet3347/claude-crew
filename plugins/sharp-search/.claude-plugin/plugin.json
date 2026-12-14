@@ -1,0 +1,9 @@
+{
+  "name": "sharp-search",
+  "version": "1.0.0",
+  "description": "Adds the sharp-search MCP server (web search + reading pages that block plain fetchers), run in a locked-down Docker container pinned by digest.",
+  "author": { "name": "memet3347" },
+  "repository": "https://github.com/memet3347/claude-crew",
+  "license": "MIT",
+  "keywords": ["mcp", "search", "fetch", "docker"]
+}

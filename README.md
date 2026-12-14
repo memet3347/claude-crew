@@ -2,6 +2,16 @@
 
 A complete Claude Code setup in one plugin marketplace: my own skills and workflows, plus the third-party plugins I use every day.
 
+## Quick start: hand it to Claude
+
+Paste this into Claude Code and it sets everything up for you:
+
+> Install the claude-crew plugin marketplace from https://github.com/memet3347/claude-crew. Run `claude plugin marketplace add memet3347/claude-crew`, then run `claude plugin install <name>@claude-crew` for every plugin listed in its README. Tell me which ones need extra setup (Docker for sharp-search, the agy CLI for antigravity-cli), then remind me to restart Claude Code.
+
+**Türkçe:** Şu metni Claude Code'a yapıştırman yeterli:
+
+> https://github.com/memet3347/claude-crew adresindeki claude-crew plugin marketplace'ini kur. Önce `claude plugin marketplace add memet3347/claude-crew` çalıştır, sonra README'deki her plugin için `claude plugin install <ad>@claude-crew` çalıştır. Hangilerinin ek kurulum istediğini söyle (sharp-search için Docker, antigravity-cli için agy CLI) ve sonunda Claude Code'u yeniden başlatmamı hatırlat.
+
 ## Install
 
 ```
@@ -27,7 +37,6 @@ These entries point at the original GitHub repos, so you always get the author's
 |---|---|---|---|
 | **seo** | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | MIT | Full SEO toolkit: audits, schema, Core Web Vitals, GEO, local, e-commerce, 30 sub-skills |
 | **impeccable** | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 | Frontend design: build, critique and polish UI |
-| **rea** | [morluto/rea](https://github.com/morluto/rea) | MIT | Reverse engineering of binaries, Electron apps, packages, firmware |
 | **watch-skill** | [oxbshw/watch-skill](https://github.com/oxbshw/watch-skill) | MIT | Lets Claude watch, index and answer questions about videos |
 
 Install everything at once:
@@ -39,7 +48,6 @@ Install everything at once:
 /plugin install sharp-search@claude-crew
 /plugin install seo@claude-crew
 /plugin install impeccable@claude-crew
-/plugin install rea@claude-crew
 /plugin install watch-skill@claude-crew
 ```
 
@@ -91,8 +99,6 @@ What I run with, in `~/.claude/settings.json`:
 
 `CLAUDE_CODE_SUBAGENT_MODEL=sonnet` keeps subagents cheap by default; the team-lead skill picks `haiku` or `opus` per task when it is worth it.
 
-For **rea**, install Ghidra and a JDK and set `GHIDRA_INSTALL_DIR` and `JAVA_HOME` in the same `env` block.
-
 ## Other tools in my setup
 
 These are not Claude Code plugins, so they are not in the marketplace:
@@ -115,7 +121,7 @@ Kullandığım bütün Claude Code düzeni tek bir marketplace'te. Kurulum yukar
 - **antigravity-cli:** `agy` üzerinden Gemini ve GPT-OSS modellerine soru sorar, görsel üretir.
 - **tr-business-research:** Türkiye odaklı iş fırsatı araştırması yapar ve sonunda puanlı bir rapor yazar.
 - **sharp-search:** Bot korumalı sayfaları okuyan arama MCP'si (Docker gerekir).
-- **seo, impeccable, rea, watch-skill:** Başka geliştiricilerin plugin'leri. Kendi repolarından kurulurlar.
+- **seo, impeccable, watch-skill:** Başka geliştiricilerin plugin'leri. Kendi repolarından kurulurlar.
 
 ## License
 

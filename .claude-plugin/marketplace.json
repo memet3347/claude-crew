@@ -34,8 +34,8 @@
       "name": "seo",
       "description": "Third-party (AgriciDaniel, MIT): full SEO toolkit, 30 sub-skills and sub-agents for audits, schema, Core Web Vitals, GEO and more.",
       "source": {
-        "source": "github",
-        "repo": "AgriciDaniel/claude-seo"
+        "source": "url",
+        "url": "https://github.com/AgriciDaniel/claude-seo.git"
       },
       "homepage": "https://github.com/AgriciDaniel/claude-seo",
       "category": "marketing"
@@ -44,8 +44,8 @@
       "name": "impeccable",
       "description": "Third-party (pbakaus, Apache-2.0): frontend design skill for building, critiquing and polishing UI.",
       "source": {
-        "source": "github",
-        "repo": "pbakaus/impeccable"
+        "source": "url",
+        "url": "https://github.com/pbakaus/impeccable.git"
       },
       "homepage": "https://github.com/pbakaus/impeccable",
       "category": "development"
@@ -54,8 +54,8 @@
       "name": "rea",
       "description": "Third-party (morluto, MIT): reverse engineer native, managed, Electron and browser targets with agents.",
       "source": {
-        "source": "github",
-        "repo": "morluto/rea"
+        "source": "url",
+        "url": "https://github.com/morluto/rea.git"
       },
       "homepage": "https://github.com/morluto/rea",
       "category": "security"
@@ -64,8 +64,8 @@
       "name": "watch-skill",
       "description": "Third-party (oxbshw, MIT): let Claude watch, index and answer questions about videos.",
       "source": {
-        "source": "github",
-        "repo": "oxbshw/watch-skill"
+        "source": "url",
+        "url": "https://github.com/oxbshw/watch-skill.git"
       },
       "homepage": "https://github.com/oxbshw/watch-skill",
       "category": "productivity"
